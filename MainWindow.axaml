@@ -1,0 +1,145 @@
+<Window xmlns="https://github.com/avaloniaui"
+		xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+		xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+		xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+		xmlns:local="clr-namespace:Cryptie"
+		mc:Ignorable="d" d:DesignWidth="1280" d:DesignHeight="720"
+		Width="1280" Height="720"
+		x:Class="Cryptie.MainWindow"
+		Title="Cryptie">
+	<Grid ColumnDefinitions="300,*">
+		<StackPanel Orientation="Vertical" Background="{StaticResource SecondaryBackground}">
+			<TextBlock Classes="Primary" Text="Cryptie" FontSize="28" Margin="20,30,20,0"/>
+			<TextBlock Classes="Secondary" Text="Secure Vault" FontSize="16" Margin="20,0,0,0"/>
+			<Button Classes="Active" x:Name="Btn_Main" Margin="20,60,20,0" Padding="15" Click="Nav_Click" HorizontalAlignment="Stretch">
+				<Button.Content>
+					<Grid ColumnDefinitions="20,*">
+						<Path Width="16"
+							  Height="20"
+							  Data="{StaticResource SecurityIcon}"
+							  Stretch="UniformToFill"/>
+
+						<TextBlock Grid.Column="1"
+								   Classes="Secondary"
+								   Text="Security Vault"
+								   FontSize="16"
+								   VerticalAlignment="Center"
+								   Margin="20,0,0,0"/>
+					</Grid>
+				</Button.Content>
+			</Button>
+			<Button Classes="NonActive" x:Name="Btn_Pass" Margin="20,10,20,0" Padding="15" Click="Nav_Click" HorizontalAlignment="Stretch">
+				<Button.Content>
+					<Grid ColumnDefinitions="20,*">
+						<Path Width="22"
+							  Height="12"
+							  Data="{StaticResource PasswordIcon}"
+							  Stretch="UniformToFill"/>
+
+						<TextBlock Grid.Column="1"
+								   Classes="Secondary"
+								   Text="All Passwords"
+								   FontSize="16"
+								   VerticalAlignment="Center"
+								   Margin="20,0,0,0"/>
+					</Grid>
+				</Button.Content>
+			</Button>
+			<Button Classes="NonActive" x:Name="Btn_Gen" Margin="20,10,20,0" Padding="15" Click="Nav_Click" HorizontalAlignment="Stretch">
+				<Button.Content>
+					<Grid ColumnDefinitions="20,*">
+						<Path Width="22"
+							  Height="22"
+							  Data="{StaticResource GeneratorIcon}"
+							  Stretch="UniformToFill"/>
+
+						<TextBlock Grid.Column="1"
+								   Classes="Secondary"
+								   Text="Generator"
+								   FontSize="16"
+								   VerticalAlignment="Center"
+								   Margin="20,0,0,0"/>
+					</Grid>
+				</Button.Content>
+			</Button>
+			<Button Classes="NonActive" x:Name="Btn_Junk" Margin="20,10,20,0" Padding="15" Click="Nav_Click" HorizontalAlignment="Stretch">
+				<Button.Content>
+					<Grid ColumnDefinitions="20,*">
+						<Path Width="16"
+							  Height="18"
+							  Data="{StaticResource TrashIcon}"
+							  Stretch="UniformToFill"/>
+
+						<TextBlock Grid.Column="1"
+								   Classes="Secondary"
+								   Text="Trash"
+								   FontSize="16"
+								   VerticalAlignment="Center"
+								   Margin="20,0,0,0"/>
+					</Grid>
+				</Button.Content>
+			</Button>
+			<Button Classes="NonActive" x:Name="Btn_Settings" Margin="20,10,20,0" Padding="15" Click="Nav_Click" HorizontalAlignment="Stretch">
+				<Button.Content>
+					<Grid ColumnDefinitions="20,*">
+						<Path Width="16"
+							  Height="18"
+							  Data="{StaticResource SettingsIcon}"
+							  Stretch="UniformToFill"/>
+
+						<TextBlock Grid.Column="1"
+								   Classes="Secondary"
+								   Text="Settings"
+								   FontSize="16"
+								   VerticalAlignment="Center"
+								   Margin="20,0,0,0"/>
+					</Grid>
+				</Button.Content>
+			</Button>
+		</StackPanel>
+		<!-- Top bar -->
+		<Grid RowDefinitions="80,*" Grid.Column="1">
+
+			<Grid Grid.Row="0" ColumnDefinitions="*,200" Margin="20,0" VerticalAlignment="Center">
+				<Border Background="{StaticResource SecondaryBackground}"
+						CornerRadius="10"
+						Padding="10">
+
+					<Grid ColumnDefinitions="20,*" VerticalAlignment="Center">
+						<Path Width="18"
+							  Height="18"
+							  Data="{StaticResource SearchIcon}"
+							  Fill="{StaticResource TextPrimary}"
+							  Stretch="Uniform"/>
+
+						<TextBox Grid.Column="1"
+								 Classes="Clear"
+								 FontSize="18"
+								 Watermark="Search Explorer..."
+								 Margin="10,0,0,0"/>
+					</Grid>
+				</Border>
+				<Button Margin="20,0" Padding="15" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Grid.Column="1">
+					<Button.Content>
+						<Grid ColumnDefinitions="20,*">
+							<Path Width="12"
+								  Height="15"
+								  Data="{StaticResource LockIcon}"
+								  Fill="{StaticResource TextPrimary}"
+								  Stretch="UniformToFill"/>
+
+							<TextBlock Grid.Column="1"
+									   Classes="Secondary"
+									   Text="Lock Vault	"
+									   FontSize="16"
+									   VerticalAlignment="Center"
+									   Margin="10,0,0,0"/>
+						</Grid>
+					</Button.Content>
+				</Button>
+			</Grid>
+			<ContentControl x:Name="Page_Control" Grid.Row="1" Content="{x:Static local:StaticBinding.SecurityVault}"/>
+		</Grid>
+	</Grid>
+
+</Window>

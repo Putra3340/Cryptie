@@ -1,0 +1,97 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="650"
+			 x:Class="Cryptie.SecurityVault">
+	<Grid RowDefinitions="40,*">
+		<StackPanel Grid.Row="1" Orientation="Vertical">
+			<TextBlock Classes="Heading" Text="Security Health Overview" FontSize="36" Margin="20,0,0,0"/>
+			<TextBlock Classes="Primary" Text="Your digital sanctuary is 67% secure today." FontSize="16" Margin="20,10,0,0"/>
+			<Grid ColumnDefinitions="360,*" Margin="20,20,0,0">
+				<Border Margin="10"
+						Background="#1E1D24"
+						CornerRadius="28"
+						ClipToBounds="True">
+					<StackPanel VerticalAlignment="Center" Spacing="40">
+
+						<TextBlock Text="OVERALL PROTECTION"
+								   Foreground="#D0D0E0"
+								   FontSize="12"
+								   LetterSpacing="2"
+								   FontWeight="SemiBold"
+								   HorizontalAlignment="Center" />
+
+						<Grid Width="200" Height="200" HorizontalAlignment="Center">
+							<Ellipse Classes="BreathingGlow" Stroke="#B39DFF" StrokeThickness="12" Opacity="0.9"/>
+
+							<StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,-4,0,0">
+								<TextBlock Text="67"
+										   Foreground="White"
+										   FontSize="72"
+										   FontWeight="Heavy"
+										   HorizontalAlignment="Center"
+										   Margin="0,0,0,-8"/>
+								<TextBlock Text="Warning"
+										   Foreground="#9E9CAE"
+										   FontSize="14"
+										   HorizontalAlignment="Center"/>
+							</StackPanel>
+						</Grid>
+
+						<StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="8">
+							<Ellipse Width="6" Height="6" Fill="#E0D4FF" />
+							<Ellipse Width="6" Height="6" Fill="#E0D4FF" />
+							<Ellipse Width="6" Height="6" Fill="#E0D4FF" />
+							<Ellipse Width="6" Height="6" Fill="#3B3A44" />
+							<Ellipse Width="6" Height="6" Fill="#3B3A44" />
+						</StackPanel>
+
+					</StackPanel>
+				</Border>
+				<Grid RowDefinitions="*,*" Grid.Column="1">
+					<Grid ColumnDefinitions="*,*">
+						<Border Background="{StaticResource SecondaryBackground}" CornerRadius="32" Margin="10" Padding="20">
+							<StackPanel VerticalAlignment="Top">
+
+								<Border Background="#3E3A4E"
+										CornerRadius="16"
+										Width="56"
+										Height="56"
+										HorizontalAlignment="Left"
+										Margin="0,0,0,32">
+									<Path Data="M 7 2 C 5.895 2 5 2.895 5 4 L 5 20 C 5 21.105 5.895 22 7 22 L 17 22 C 18.105 22 19 21.105 19 20 L 19 4 C 19 2.895 18.105 2 17 2 Z M 9.5 12 L 11.5 14 L 15.5 9"
+										  Stroke="#C4B5FF"
+										  StrokeThickness="1.5"
+										  StrokeLineCap="Round"
+										  StrokeJoin="Round"
+										  Stretch="Uniform"
+										  Width="20"
+										  Height="24"/>
+								</Border>
+
+								<TextBlock Text="Run Scan"
+										   Foreground="#FFFFFF"
+										   FontSize="20"
+										   FontWeight="Bold"
+										   Margin="0,0,0,12"/>
+								<TextBlock Text="Detect compromised&#x0a;accounts &amp; weak&#x0a;passwords."
+										   Foreground="#9E9CAE"
+										   FontSize="14"
+										   TextWrapping="Wrap"
+										   LineHeight="22"/>
+
+							</StackPanel>
+						</Border>
+						<Border Background="{StaticResource SecondaryBackground}" CornerRadius="32" Grid.Column="1" Margin="10">
+							<TextBlock Text="sadasd" Height="220"/>
+						</Border>
+					</Grid>
+					<Border Background="{StaticResource SecondaryBackground}" CornerRadius="32" Grid.Row="1" Margin="10">
+						<TextBlock Text="sadasd" Height="220"/>
+					</Border>
+				</Grid>
+			</Grid>
+		</StackPanel>
+	</Grid>
+</UserControl>
