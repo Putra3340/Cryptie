@@ -8,8 +8,10 @@
 		<Color x:Key="SecondaryBackground">#1D1A23</Color>
 		<Color x:Key="ActiveBackground">#2C2832</Color>
 		<Color x:Key="HoverBackground">#102A2A40</Color>
+		<Color x:Key="CardBackground">#1E1D24</Color>
 
 		<Color x:Key="TextAccent">#D0BCFF</Color>
+		<Color x:Key="TextAccent2">#B49AFF</Color>
 		<Color x:Key="TextSecondary">#CBC3D7</Color>
 		<Color x:Key="TextPrimary">#E7E0ED</Color>
 		<Color x:Key="TextMuted">#2C2832</Color>
@@ -37,8 +39,23 @@
 		<Geometry x:Key="LockIcon">
 			M1.5 15.75C1.0875 15.75 0.734375 15.6031 0.440625 15.3094C0.146875 15.0156 0 14.6625 0 14.25V6.75C0 6.3375 0.146875 5.98438 0.440625 5.69063C0.734375 5.39688 1.0875 5.25 1.5 5.25H2.25V3.75C2.25 2.7125 2.61562 1.82812 3.34687 1.09687C4.07812 0.365625 4.9625 0 6 0C7.0375 0 7.92188 0.365625 8.65312 1.09687C9.38437 1.82812 9.75 2.7125 9.75 3.75V5.25H10.5C10.9125 5.25 11.2656 5.39688 11.5594 5.69063C11.8531 5.98438 12 6.3375 12 6.75V14.25C12 14.6625 11.8531 15.0156 11.5594 15.3094C11.2656 15.6031 10.9125 15.75 10.5 15.75H1.5ZM1.5 14.25H10.5V6.75H1.5V14.25ZM6 12C6.4125 12 6.76562 11.8531 7.05937 11.5594C7.35312 11.2656 7.5 10.9125 7.5 10.5C7.5 10.0875 7.35312 9.73438 7.05937 9.44063C6.76562 9.14688 6.4125 9 6 9C5.5875 9 5.23438 9.14688 4.94063 9.44063C4.64688 9.73438 4.5 10.0875 4.5 10.5C4.5 10.9125 4.64688 11.2656 4.94063 11.5594C5.23438 11.8531 5.5875 12 6 12ZM3.75 5.25H8.25V3.75C8.25 3.125 8.03125 2.59375 7.59375 2.15625C7.15625 1.71875 6.625 1.5 6 1.5C5.375 1.5 4.84375 1.71875 4.40625 2.15625C3.96875 2.59375 3.75 3.125 3.75 3.75V5.25ZM1.5 14.25V6.75V14.25Z
 		</Geometry>
-		<Geometry x:Key="CardBackground">
-			M1.5 15.75C1.0875 15.75 0.734375 15.6031 0.440625 15.3094C0.146875 15.0156 0 14.6625 0 14.25V6.75C0 6.3375 0.146875 5.98438 0.440625 5.69063C0.734375 5.39688 1.0875 5.25 1.5 5.25H2.25V3.75C2.25 2.7125 2.61562 1.82812 3.34687 1.09687C4.07812 0.365625 4.9625 0 6 0C7.0375 0 7.92188 0.365625 8.65312 1.09687C9.38437 1.82812 9.75 2.7125 9.75 3.75V5.25H10.5C10.9125 5.25 11.2656 5.39688 11.5594 5.69063C11.8531 5.98438 12 6.3375 12 6.75V14.25C12 14.6625 11.8531 15.0156 11.5594 15.3094C11.2656 15.6031 10.9125 15.75 10.5 15.75H1.5ZM1.5 14.25H10.5V6.75H1.5V14.25ZM6 12C6.4125 12 6.76562 11.8531 7.05937 11.5594C7.35312 11.2656 7.5 10.9125 7.5 10.5C7.5 10.0875 7.35312 9.73438 7.05937 9.44063C6.76562 9.14688 6.4125 9 6 9C5.5875 9 5.23438 9.14688 4.94063 9.44063C4.64688 9.73438 4.5 10.0875 4.5 10.5C4.5 10.9125 4.64688 11.2656 4.94063 11.5594C5.23438 11.8531 5.5875 12 6 12ZM3.75 5.25H8.25V3.75C8.25 3.125 8.03125 2.59375 7.59375 2.15625C7.15625 1.71875 6.625 1.5 6 1.5C5.375 1.5 4.84375 1.71875 4.40625 2.15625C3.96875 2.59375 3.75 3.125 3.75 3.75V5.25ZM1.5 14.25V6.75V14.25Z
+		<Geometry x:Key="RunScanIcon">
+			M 7 2 C 5.895 2 5 2.895 5 4 L 5 20 C 5 21.105 5.895 22 7 22 L 17 22 C 18.105 22 19 21.105 19 20 L 19 4 C 19 2.895 18.105 2 17 2 Z M 9.5 12 L 11.5 14 L 15.5 9
+		</Geometry>
+		<Geometry x:Key="StatsIcon">
+			M 4 8 C 4 6.895 4.895 6 6 6 L 18 6 C 19.105 6 20 6.895 20 8 L 20 16 C 20 17.105 19.105 18 18 18 L 6 18 C 4.895 18 4 17.105 4 16 Z M 5 12 L 8 12 L 10 8 L 13 16 L 15 12 L 19 12
+		</Geometry>
+		<Geometry x:Key="CopyIcon">
+			M7.5 20C6.8125 20 6.22396 19.7552 5.73438 19.2656C5.24479 18.776 5 18.1875 5 17.5V2.5C5 1.8125 5.24479 1.22396 5.73438 0.734375C6.22396 0.244792 6.8125 0 7.5 0H18.75C19.4375 0 20.026 0.244792 20.5156 0.734375C21.0052 1.22396 21.25 1.8125 21.25 2.5V17.5C21.25 18.1875 21.0052 18.776 20.5156 19.2656C20.026 19.7552 19.4375 20 18.75 20H7.5ZM7.5 17.5H18.75V2.5H7.5V17.5ZM2.5 25C1.8125 25 1.22396 24.7552 0.734375 24.2656C0.244792 23.776 0 23.1875 0 22.5V5H2.5V22.5H16.25V25H2.5ZM7.5 17.5V2.5V17.5Z
+		</Geometry>
+		<Geometry x:Key="RetryIcon">
+			M 12 4 C 7.58 4 4 7.58 4 12 C 4 16.42 7.58 20 12 20 C 16.42 20 20 16.42 20 12 H 18 C 18 15.31 15.31 18 12 18 C 8.69 18 6 15.31 6 12 C 6 8.69 8.69 6 12 6 C 13.66 6 15.14 6.69 16.22 7.78 L 14 10 H 20 V 4 L 17.65 6.35 C 16.2 4.89 14.21 4 12 4 Z
+		</Geometry>
+		<Geometry x:Key="LightBulbIcon">
+			M 9 21 C 9 21.55 9.45 22 10 22 L 14 22 C 14.55 22 15 21.55 15 21 L 15 20 L 9 20 L 9 21 Z M 12 2 C 8.13 2 5 5.13 5 9 C 5 11.38 6.19 13.47 8 14.74 L 8 17 C 8 17.55 8.45 18 9 18 L 15 18 C 15.55 18 16 17.55 16 17 L 16 14.74 C 17.81 13.47 19 11.38 19 9 C 19 5.13 15.87 2 12 2 Z
+		</Geometry>
+		<Geometry x:Key="PlusIcon">
+			M4.5 6H0V4.5H4.5V0H6V4.5H10.5V6H6V10.5H4.5V6Z
 		</Geometry>
 	</Application.Resources>
 	<Application.Styles>
@@ -81,6 +98,11 @@
 			<Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
 		</Style>
 
+		<Style Selector="TextBlock.Password">
+			<Setter Property="FontFamily" Value="Consolas, Courier New, Monospace"/>
+			<Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+		</Style>
+
 		<!-- Button Thing -->
 		<Style Selector="Button">
 			<Setter Property="Background" Value="Transparent"/>
@@ -111,7 +133,7 @@
 			<Setter Property="Fill" Value="{StaticResource TextAccent}"/>
 		</Style>
 
-		<!-- TextBoxInput -->
+		<!-- TextBoxInput thing -->
 		<Style Selector="TextBox.Clear">
 			<Setter Property="Background" Value="Transparent"/>
 			<Setter Property="BorderThickness" Value="0"/>
@@ -124,6 +146,20 @@
 			<Setter Property="Background" Value="Transparent"/>
 			<Setter Property="BorderThickness" Value="0"/>
 		</Style>
+
+		<!-- Slider -->
+		<Style Selector="Slider.Custom /template/ Thumb">
+			<Setter Property="Background" Value="{StaticResource TextAccent}" />
+		</Style>
+		<Style Selector="Slider.Custom /template/ RepeatButton#PART_DecreaseButton">
+			<Setter Property="Background" Value="{StaticResource TextAccent2}" />
+		</Style>
+
+		<!-- Toggle Switch -->
+		<Style Selector="ToggleSwitch.Custom /template/ Border#SwitchKnobBounds">
+			<Setter Property="Background" Value="{StaticResource TextAccent2}"/>
+		</Style>
+
 	</Application.Styles>
 
 </Application>

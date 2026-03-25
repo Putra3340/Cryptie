@@ -10,8 +10,9 @@
 			<TextBlock Classes="Primary" Text="Your digital sanctuary is 67% secure today." FontSize="16" Margin="20,10,0,0"/>
 			<Grid ColumnDefinitions="360,*" Margin="20,20,0,0">
 				<Border Margin="10"
-						Background="#1E1D24"
+						Background="{StaticResource CardBackground}"
 						CornerRadius="28"
+						Height="470"
 						ClipToBounds="True">
 					<StackPanel VerticalAlignment="Center" Spacing="40">
 
@@ -51,7 +52,7 @@
 				</Border>
 				<Grid RowDefinitions="*,*" Grid.Column="1">
 					<Grid ColumnDefinitions="*,*">
-						<Border Background="{StaticResource SecondaryBackground}" CornerRadius="32" Margin="10" Padding="20">
+						<Border Background="{StaticResource CardBackground}" CornerRadius="32" Margin="10" Padding="20">
 							<StackPanel VerticalAlignment="Top">
 
 								<Border Background="#3E3A4E"
@@ -60,7 +61,7 @@
 										Height="56"
 										HorizontalAlignment="Left"
 										Margin="0,0,0,32">
-									<Path Data="M 7 2 C 5.895 2 5 2.895 5 4 L 5 20 C 5 21.105 5.895 22 7 22 L 17 22 C 18.105 22 19 21.105 19 20 L 19 4 C 19 2.895 18.105 2 17 2 Z M 9.5 12 L 11.5 14 L 15.5 9"
+									<Path Data="{StaticResource RunScanIcon}"
 										  Stroke="#C4B5FF"
 										  StrokeThickness="1.5"
 										  StrokeLineCap="Round"
@@ -83,12 +84,111 @@
 
 							</StackPanel>
 						</Border>
-						<Border Background="{StaticResource SecondaryBackground}" CornerRadius="32" Grid.Column="1" Margin="10">
-							<TextBlock Text="sadasd" Height="220"/>
+						<Border Background="{StaticResource CardBackground}" CornerRadius="32" Grid.Column="1" Margin="10" Padding="20">
+							<Grid RowDefinitions="Auto, *, Auto">
+
+								<Grid Grid.Row="0" ColumnDefinitions="Auto, *, Auto">
+									<Border Background="#323040"
+											CornerRadius="16"
+											Width="56"
+											Height="56">
+										<Path Data="{StaticResource StatsIcon}"
+											  Stroke="#A8C1FF"
+											  StrokeThickness="1.5"
+											  StrokeLineCap="Round"
+											  StrokeJoin="Round"
+											  Stretch="Uniform"
+											  Width="24" Height="20"
+											  HorizontalAlignment="Center"
+											  VerticalAlignment="Center"/>
+									</Border>
+
+									<Border Grid.Column="2"
+											Background="#3A3549"
+											CornerRadius="14"
+											Padding="14,6"
+											VerticalAlignment="Top"
+											Margin="0,4,0,0">
+										<TextBlock Text="STABLE"
+												   Foreground="#A8C1FF"
+												   FontSize="12"
+												   LetterSpacing="1"
+												   FontWeight="Bold"/>
+									</Border>
+								</Grid>
+
+								<StackPanel Grid.Row="2" Spacing="8">
+									<TextBlock Text="No Breaches"
+											   Foreground="#F5EFFF"
+											   FontSize="28"
+											   FontWeight="Bold"/>
+									<TextBlock Text="Since last check 4 hours&#x0a;ago."
+											   Foreground="#B0ADBC"
+											   FontSize="15"
+											   LineHeight="22"
+											   TextWrapping="Wrap"/>
+								</StackPanel>
+
+							</Grid>
 						</Border>
 					</Grid>
-					<Border Background="{StaticResource SecondaryBackground}" CornerRadius="32" Grid.Row="1" Margin="10">
-						<TextBlock Text="sadasd" Height="220"/>
+					<Border Background="{StaticResource CardBackground}" CornerRadius="32" Grid.Row="1" Margin="10" Padding="20">
+						<Grid ColumnDefinitions="*, *">
+
+							<StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
+								<Border BorderBrush="#5C4449"
+										BorderThickness="3"
+										CornerRadius="10"
+										Width="56"
+										Height="72"
+										VerticalAlignment="Top">
+									<TextBlock Text="12"
+											   Foreground="#FFBDB8"
+											   FontSize="22"
+											   FontWeight="Bold"
+											   HorizontalAlignment="Center"
+											   VerticalAlignment="Center"/>
+								</Border>
+								<StackPanel VerticalAlignment="Top" Spacing="6">
+									<TextBlock Text="Weak&#x0a;Passwords"
+											   Foreground="#FFFFFF"
+											   FontSize="18"
+											   FontWeight="SemiBold"
+											   LineHeight="24"/>
+									<TextBlock Text="Vulnerable to&#x0a;brute force"
+											   Foreground="#A5A2B5"
+											   FontSize="14"
+											   LineHeight="20"/>
+								</StackPanel>
+							</StackPanel>
+
+							<StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="16" VerticalAlignment="Center" Margin="24,0,0,0">
+								<Border BorderBrush="#4A4563"
+										BorderThickness="3"
+										CornerRadius="10"
+										Width="44"
+										Height="72"
+										VerticalAlignment="Top">
+									<TextBlock Text="08"
+											   Foreground="#D4CBFF"
+											   FontSize="22"
+											   FontWeight="Bold"
+											   HorizontalAlignment="Center"
+											   VerticalAlignment="Center"/>
+								</Border>
+								<StackPanel VerticalAlignment="Top" Spacing="6">
+									<TextBlock Text="Reused Keys"
+											   Foreground="#FFFFFF"
+											   FontSize="18"
+											   FontWeight="SemiBold"/>
+									<TextBlock Text="Same password on&#x0a;multiple sites"
+											   Foreground="#A5A2B5"
+											   FontSize="14"
+											   LineHeight="20"/>
+								</StackPanel>
+							</StackPanel>
+
+						</Grid>
 					</Border>
 				</Grid>
 			</Grid>
