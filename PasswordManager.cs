@@ -1,4 +1,8 @@
-﻿using Avalonia.Threading;
+﻿using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Platform.Storage;
+using Avalonia.Threading;
+using Cryptie.Helpers;
 using Cryptie.Models;
 using System;
 using System.Collections.Generic;
@@ -12,6 +16,7 @@ namespace Cryptie
     public static class PasswordManager
     {
         public static bool IsDescending = false;
+        public static string PIN = "6967";
         // Use list on this because i want to easily filtered it
         public static List<PasswordItem> passwordItems = new List<PasswordItem>();
         public static void AddOrUpdate(PasswordItem item)
@@ -32,6 +37,23 @@ namespace Cryptie
             passwordItems.Add(item);
             Save();
             RefreshBinding();
+        }
+        public static void AddOrUpdateManual(PasswordItem item)
+        {
+            // check if uid exist
+            var x = passwordItems.FirstOrDefault(x => x.UID == item.UID);
+            if (x != null)
+            {
+                // Edit
+                x.Name = item.Name;
+                x.Username = item.Username;
+                x.Password = item.Password;
+                x.Notes = item.Notes;
+                x.Url = item.Url;
+                RefreshBinding();
+                return;
+            }
+            passwordItems.Add(item);
         }
         public static void Remove(string uid)
         {
@@ -61,21 +83,66 @@ namespace Cryptie
         {
             var savepath = Path.Combine(Directory.GetCurrentDirectory(), "data.cry");
             string content = JsonSerializer.Serialize(passwordItems);
-            File.WriteAllText(savepath, content);
+
+            string encrypted = CryptoHelper.Encrypt(content,PIN);
+
+            File.WriteAllText(savepath, encrypted);
         }
         public static void Load()
         {
-            StaticBinding.PasswordPage.DataContext = StaticBinding.PasswordPageModel;
-            var savepath = Path.Combine(Directory.GetCurrentDirectory(), "data.cry");
-            string content = File.ReadAllText(savepath);
-            var list = JsonSerializer.Deserialize<List<PasswordItem>>(content);
-            if (list != null)
+            try
             {
-                foreach (var item in list)
+
+                StaticBinding.PasswordPage.DataContext = StaticBinding.PasswordPageModel;
+                var savepath = Path.Combine(Directory.GetCurrentDirectory(), "data.cry");
+                if (!File.Exists(savepath)) return;
+                string content = File.ReadAllText(savepath);
+                string decrypted = CryptoHelper.Decrypt(content, PIN);
+                var list = JsonSerializer.Deserialize<List<PasswordItem>>(decrypted);
+                if (list != null)
                 {
-                    passwordItems.Add(item);
+                    foreach (var item in list)
+                    {
+                        passwordItems.Add(item);
+                    }
                 }
+                RefreshBinding();
             }
+            catch (Exception ex) {
+                var savepath = Path.Combine(Directory.GetCurrentDirectory(), "data.cry");
+                if (!File.Exists(savepath)) return;
+                File.Delete(savepath);
+                Environment.Exit(0);
+            }
+        }
+        public async static void LoadCSV()
+        {
+            var topLevel = TopLevel.GetTopLevel(MainWindow.Instance);
+            if (topLevel == null) return;
+
+            var files = await topLevel.StorageProvider.OpenFilePickerAsync(
+                new FilePickerOpenOptions
+                {
+                    Title = "Open Run File",
+                    AllowMultiple = false,
+                    FileTypeFilter = new[]
+                    {
+                new FilePickerFileType("Chrome Exported Password")
+                {
+                    Patterns = new[] { "*.csv" }
+                }
+                    }
+                });
+            if (files.Count == 0) return;
+            var path = files[0].Path.LocalPath;
+
+            var lines = File.ReadAllLines(path);
+            foreach (var line in lines.Skip(1))
+            {
+                var value = line.Split(",");
+                AddOrUpdate(new PasswordItem() { Name = value[0], Url = value[1], Username = value[2], Password = value[3], Notes = value[4] });
+            }
+            Save();
             RefreshBinding();
         }
     }

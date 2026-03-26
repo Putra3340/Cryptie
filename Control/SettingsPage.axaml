@@ -1,0 +1,32 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+			 x:Class="Cryptie.SettingsPage">
+	<Grid RowDefinitions="40,*">
+		<StackPanel Grid.Row="1" Orientation="Vertical">
+			<TextBlock Classes="Heading" Text="Settings" FontSize="36" Margin="20,0,0,0"/>
+			<TextBlock Classes="Primary" Text="Customize the data" LetterSpacing="1" FontSize="16" Margin="20,0,0,0"/>
+			<Border Background="#212028" CornerRadius="8" Padding="20,16" Margin="20,30,20,0">
+				<Grid ColumnDefinitions="Auto,*" VerticalAlignment="Center">
+					<StackPanel Orientation="Vertical">
+						<TextBlock Classes="Primary" Text="Import Chrome CSV" FontSize="18"/>
+						<TextBlock Classes="Secondary" Text="Import From Chrome Exported CSV Passwords"/>
+					</StackPanel>
+					<Button Grid.Column="1" HorizontalAlignment="Right" Content="Import" Click="Import_Click" Padding="10"/>
+				</Grid>
+			</Border>
+			<Border Background="{StaticResource PrimaryBackground}" Padding="20" Margin="20,0,20,0">
+				<StackPanel Orientation="Vertical">
+					<TextBlock Text="Credits :" Classes="Primary"/>
+					<TextBlock Text="Rahmad Dwi Syaputra (Putra3340)" Classes="Primary" Margin="0,10,0,0"/>
+					<TextBlock Text="LinkedIn : @Putra3340" Classes="Secondary"/>
+					<TextBlock Text="Youtube : @PutraRTX3340" Classes="Secondary"/>
+					<TextBlock Text="Github : @Putra3340" Classes="Secondary"/>
+					<TextBlock Text="Created with Love &lt;3, Just want to create my own Code Style Standard" Classes="Secondary"/>
+				</StackPanel>
+			</Border>
+		</StackPanel>
+	</Grid>
+</UserControl>

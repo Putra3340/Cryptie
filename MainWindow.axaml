@@ -62,23 +62,6 @@
 					</Grid>
 				</Button.Content>
 			</Button>
-			<Button Classes="NonActive" x:Name="Btn_Junk" Margin="20,10,20,0" Padding="15" Click="Nav_Click" HorizontalAlignment="Stretch">
-				<Button.Content>
-					<Grid ColumnDefinitions="20,*">
-						<Path Width="16"
-							  Height="18"
-							  Data="{StaticResource TrashIcon}"
-							  Stretch="UniformToFill"/>
-
-						<TextBlock Grid.Column="1"
-								   Classes="Secondary"
-								   Text="Trash"
-								   FontSize="16"
-								   VerticalAlignment="Center"
-								   Margin="20,0,0,0"/>
-					</Grid>
-				</Button.Content>
-			</Button>
 			<Button Classes="NonActive" x:Name="Btn_Settings" Margin="20,10,20,0" Padding="15" Click="Nav_Click" HorizontalAlignment="Stretch">
 				<Button.Content>
 					<Grid ColumnDefinitions="20,*">

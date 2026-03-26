@@ -43,4 +43,9 @@ public partial class PasswordInputWindow : Window
         PasswordManager.AddOrUpdate(item);
         Close();
     }
+
+    private void Close_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        Close();
+    }
 }

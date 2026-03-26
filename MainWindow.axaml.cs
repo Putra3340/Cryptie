@@ -16,7 +16,7 @@ namespace Cryptie
             navbuttons.Add(Btn_Gen);
             navbuttons.Add(Btn_Main);
             navbuttons.Add(Btn_Pass);
-            navbuttons.Add(Btn_Junk);
+            navbuttons.Add(Btn_Settings);
         }
 
         private void Nav_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
@@ -33,7 +33,9 @@ namespace Cryptie
                 case "Btn_Gen":
                     Page_Control.Content = StaticBinding.PasswordGen;
                     break;
-
+                case "Btn_Settings":
+                    Page_Control.Content = StaticBinding.SettingsPage;
+                    break;
 
                 default: break;
 

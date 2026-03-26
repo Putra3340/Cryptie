@@ -8,6 +8,7 @@ namespace Cryptie.Models
     public class PasswordPageModel
     {
         public ObservableCollection<PasswordItem> PasswordItems { get; set; } = new();
+        public string ItemCount { get { return $"{PasswordItems.Count} Passwords saved"; }}
     }
 
     public class PasswordItem
