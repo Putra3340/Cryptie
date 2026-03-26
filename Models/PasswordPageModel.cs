@@ -7,11 +7,12 @@ namespace Cryptie.Models
 {
     public class PasswordPageModel
     {
-        public ObservableCollection<PasswordItem> PasswordItems { get; set; }
+        public ObservableCollection<PasswordItem> PasswordItems { get; set; } = new();
     }
 
     public class PasswordItem
     {
+        public string UID { get; set; } = Guid.NewGuid().ToString();
         public string Name { get; set; }
         public string Url { get; set; }
         public string Username { get; set; }

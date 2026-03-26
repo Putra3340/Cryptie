@@ -5,11 +5,14 @@ namespace Cryptie
 {
     public partial class MainWindow : Window
     {
+        public static MainWindow Instance { get; private set; }
         public List<Button> navbuttons = new();
         public MainWindow()
         {
             InitializeComponent();
+            Instance = this;
 
+            PasswordManager.Load();
             navbuttons.Add(Btn_Gen);
             navbuttons.Add(Btn_Main);
             navbuttons.Add(Btn_Pass);

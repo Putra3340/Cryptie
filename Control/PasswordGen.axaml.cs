@@ -19,7 +19,7 @@ public partial class PasswordGen : UserControl
         // RandomLoop - By Putra3340
         // Its not fast but it works
         Random random = new Random();
-        byte[] buffer = new byte[128];
+        byte[] buffer = new byte[16];
         string result = string.Empty;
         int target = (int)Slider_PassLength.Value;
 
@@ -112,5 +112,11 @@ public partial class PasswordGen : UserControl
         {
             await clipboard.SetTextAsync(Tblk_Generated.Text);
         }
+    }
+
+    private void Add_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        PasswordInputWindow piw = new(Tblk_Generated.Text);
+        piw.ShowDialog(MainWindow.Instance);
     }
 }
