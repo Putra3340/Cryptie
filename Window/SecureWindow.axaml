@@ -16,7 +16,7 @@
 				<Path Data="M12 2C9.243 2 7 4.243 7 7V10H6C4.895 10 4 10.895 4 12V20C4 21.105 4.895 22 6 22H18C19.105 22 20 21.105 20 20V12C20 10.895 19.105 10 18 10H17V7C17 4.243 14.757 2 12 2ZM12 4C13.657 4 15 5.343 15 7V10H9V7C9 5.343 10.343 4 12 4ZM12 14C13.105 14 14 14.895 14 16C14 17.105 13.105 18 12 18C10.895 18 10 17.105 10 16C10 14.895 10.895 14 12 14Z"
 					  Fill="#9D70FF" Width="24" Height="24" Stretch="Uniform" VerticalAlignment="Center" HorizontalAlignment="Center"/>
 			</Border>
-			<TextBlock Text="AEGIS VAULT" Foreground="#FFFFFF" FontSize="28" FontWeight="Heavy" LetterSpacing="1.5" HorizontalAlignment="Center"/>
+			<TextBlock Text="Cryptie VAULT" Foreground="#FFFFFF" FontSize="28" FontWeight="Heavy" LetterSpacing="1.5" HorizontalAlignment="Center"/>
 			<TextBlock x:Name="Lbl_Title" Text="ENTER YOUR 6-DIGIT PIN TO ACCESS YOUR VAULT" Foreground="#8575AB" FontSize="11" LetterSpacing="1" HorizontalAlignment="Center"/>
 			<TextBlock x:Name="Lbl_Notif" Text="PIN is not Correct !!" Foreground="Red" IsVisible="False" FontSize="16" LetterSpacing="1" HorizontalAlignment="Center"/>
 		</StackPanel>

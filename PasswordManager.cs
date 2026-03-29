@@ -114,8 +114,9 @@ namespace Cryptie
             var savepath = Path.Combine(Directory.GetCurrentDirectory(), "pin.cry");
 
             string encrypted = CryptoHelper.Encrypt(pin,"FUCK YOU REVERSE ENGINEER");
-
+            PIN = pin;
             File.WriteAllText(savepath, encrypted);
+            Save();
         }
         public static void Load()
         {

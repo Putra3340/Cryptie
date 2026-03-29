@@ -116,9 +116,11 @@ public partial class SecureWindow : Window
 
     private void Submit_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
+        SubmitPIN();
     }
 
     private void Forget_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
+        ShowError("Contact @Putra3340 or if you wish to RESET PIN AND WIPE OUT ALL DATA then DELETE pin.cry");
     }
 }
