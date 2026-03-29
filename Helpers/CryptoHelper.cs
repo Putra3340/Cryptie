@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Konscious.Security.Cryptography;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Security.Cryptography;
@@ -89,6 +90,25 @@ namespace Cryptie.Helpers
             using var sr = new StreamReader(cs);
 
             return sr.ReadToEnd();
+        }
+
+        public static byte[] HashPassword(string password, byte[] salt)
+        {
+            var argon2 = new Argon2id(Encoding.UTF8.GetBytes(password))
+            {
+                Salt = salt,
+                DegreeOfParallelism = 8, // CPU cores
+                Iterations = 4,          // time cost
+                MemorySize = 1024 * 64   // 64 MB
+            };
+
+            return argon2.GetBytes(32); // 256-bit hash
+        }
+        public static byte[] GenerateSalt(int size = 16)
+        {
+            var salt = new byte[size];
+            RandomNumberGenerator.Fill(salt);
+            return salt;
         }
     }
 }

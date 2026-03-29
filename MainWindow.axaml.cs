@@ -1,4 +1,6 @@
+using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.ApplicationLifetimes;
 using System.Collections.Generic;
 
 namespace Cryptie
@@ -40,12 +42,33 @@ namespace Cryptie
                 default: break;
 
             }
-            foreach (var x in navbuttons) {
+            foreach (var x in navbuttons)
+            {
                 x.Classes.Remove("Active");
                 x.Classes.Add("NonActive");
             }
             btn.Classes.Remove("NonActive");
             btn.Classes.Add("Active");
+        }
+
+        private void Tbx_Search_TextChanged(object? sender, TextChangedEventArgs e)
+        {
+            if (sender is not TextBox tbx) return;
+            Nav_Click(Btn_Pass, e);
+
+            PasswordManager.Search(Tbx_Search.Text ?? "");
+        }
+
+        private void Lock_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+        {
+            var lifetime = Application.Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime;
+
+            if (lifetime != null)
+            {
+                lifetime.MainWindow = new SecureWindow();
+                lifetime.MainWindow.Show();
+            }
+            this.Close();
         }
     }
 }

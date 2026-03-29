@@ -16,7 +16,7 @@ namespace Cryptie
     public static class PasswordManager
     {
         public static bool IsDescending = false;
-        public static string PIN = "6967";
+        public static string PIN = "696969";
         // Use list on this because i want to easily filtered it
         public static List<PasswordItem> passwordItems = new List<PasswordItem>();
         public static void AddOrUpdate(PasswordItem item)
@@ -55,6 +55,10 @@ namespace Cryptie
             }
             passwordItems.Add(item);
         }
+        public static void Search(string query)
+        {
+            RefreshBinding(passwordItems.Where(x=>x.Name.Contains(query) || x.Username.Contains(query) || x.Url.Contains(query) || x.Notes.Contains(query)).ToList());
+        }
         public static void Remove(string uid)
         {
             var x = passwordItems.FirstOrDefault(x => x.UID == uid);
@@ -79,12 +83,37 @@ namespace Cryptie
                 }
             });
         }
+        // dont change static data when filtering
+        public static void RefreshBinding(List<PasswordItem> data)
+        {
+            if (IsDescending)
+                data = data.OrderByDescending(x => x.Name).ToList();
+            else
+                data = data.OrderBy(x => x.Name).ToList();
+
+            Dispatcher.UIThread.Invoke(() =>
+            {
+                StaticBinding.PasswordPageModel.PasswordItems.Clear();
+                foreach (var item in data)
+                {
+                    StaticBinding.PasswordPageModel.PasswordItems.Add(item);
+                }
+            });
+        }
         public static void Save()
         {
             var savepath = Path.Combine(Directory.GetCurrentDirectory(), "data.cry");
             string content = JsonSerializer.Serialize(passwordItems);
 
             string encrypted = CryptoHelper.Encrypt(content,PIN);
+
+            File.WriteAllText(savepath, encrypted);
+        }
+        public static void SavePIN(string pin)
+        {
+            var savepath = Path.Combine(Directory.GetCurrentDirectory(), "pin.cry");
+
+            string encrypted = CryptoHelper.Encrypt(pin,"FUCK YOU REVERSE ENGINEER");
 
             File.WriteAllText(savepath, encrypted);
         }
@@ -109,11 +138,59 @@ namespace Cryptie
                 RefreshBinding();
             }
             catch (Exception ex) {
-                var savepath = Path.Combine(Directory.GetCurrentDirectory(), "data.cry");
-                if (!File.Exists(savepath)) return;
-                File.Delete(savepath);
-                Environment.Exit(0);
+                DeleteAllPassword(); // i dont care, its your fault that you change the data
             }
+        }
+        public static bool LoadPIN()
+        {
+            try
+            {
+
+                StaticBinding.PasswordPage.DataContext = StaticBinding.PasswordPageModel;
+                var savepath = Path.Combine(Directory.GetCurrentDirectory(), "pin.cry");
+                if (!File.Exists(savepath)) return false;
+                string content = File.ReadAllText(savepath);
+                PIN = CryptoHelper.Decrypt(content, "FUCK YOU REVERSE ENGINEER");
+                return true;
+            }
+            catch (Exception ex) {
+                DeleteAllDataWithPIN(); // i dont care, its your fault that you change the data
+                return false;
+            }
+        }
+        public static bool VerifyPIN(string pin)
+        {
+            try
+            {
+                StaticBinding.PasswordPage.DataContext = StaticBinding.PasswordPageModel;
+                var savepath = Path.Combine(Directory.GetCurrentDirectory(), "pin.cry");
+                if (!File.Exists(savepath)) return false;
+                string content = File.ReadAllText(savepath);
+                if(pin == CryptoHelper.Decrypt(content, "FUCK YOU REVERSE ENGINEER")){
+                    return true;
+                }
+                else { return false; }
+            }
+            catch (Exception ex) {
+                return false;
+            }
+        }
+        public static void DeleteAllPassword()
+        {
+            var savepath = Path.Combine(Directory.GetCurrentDirectory(), "data.cry");
+            if (!File.Exists(savepath)) return;
+            File.Delete(savepath);
+            Environment.Exit(0);
+        }
+        public static void DeleteAllDataWithPIN()
+        {
+            var savepath = Path.Combine(Directory.GetCurrentDirectory(), "data.cry");
+            if (!File.Exists(savepath)) return;
+            File.Delete(savepath);
+            var savepath2 = Path.Combine(Directory.GetCurrentDirectory(), "pin.cry");
+            if (!File.Exists(savepath2)) return;
+            File.Delete(savepath2);
+            Environment.Exit(0);
         }
         public async static void LoadCSV()
         {

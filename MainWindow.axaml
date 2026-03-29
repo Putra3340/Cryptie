@@ -96,13 +96,14 @@
 							  Stretch="Uniform"/>
 
 						<TextBox Grid.Column="1"
+								 x:Name="Tbx_Search"
 								 Classes="Clear"
 								 FontSize="18"
-								 Watermark="Search Explorer..."
-								 Margin="10,0,0,0"/>
+								 Watermark="Search..."
+								 Margin="10,0,0,0" TextChanged="Tbx_Search_TextChanged"/>
 					</Grid>
 				</Border>
-				<Button Margin="20,0" Padding="15" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Grid.Column="1">
+				<Button Margin="20,0" Padding="15" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Grid.Column="1" Click="Lock_Click">
 					<Button.Content>
 						<Grid ColumnDefinitions="20,*">
 							<Path Width="12"

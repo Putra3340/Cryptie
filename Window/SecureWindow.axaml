@@ -1,0 +1,65 @@
+<Window xmlns="https://github.com/avaloniaui"
+		xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+		xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+		xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+		mc:Ignorable="d" d:DesignWidth="1280" d:DesignHeight="720"
+		Width="1280" Height="720"
+		x:Class="Cryptie.SecureWindow"
+		Title="SecureWindow">
+	<StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="24">
+
+		<StackPanel Spacing="16" HorizontalAlignment="Center">
+			<Border Background="#1C1236" Width="64" Height="64" CornerRadius="16" HorizontalAlignment="Center">
+				<Border.BoxShadow>
+					<BoxShadows>0 0 40 5 #351C70</BoxShadows>
+				</Border.BoxShadow>
+				<Path Data="M12 2C9.243 2 7 4.243 7 7V10H6C4.895 10 4 10.895 4 12V20C4 21.105 4.895 22 6 22H18C19.105 22 20 21.105 20 20V12C20 10.895 19.105 10 18 10H17V7C17 4.243 14.757 2 12 2ZM12 4C13.657 4 15 5.343 15 7V10H9V7C9 5.343 10.343 4 12 4ZM12 14C13.105 14 14 14.895 14 16C14 17.105 13.105 18 12 18C10.895 18 10 17.105 10 16C10 14.895 10.895 14 12 14Z"
+					  Fill="#9D70FF" Width="24" Height="24" Stretch="Uniform" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+			</Border>
+			<TextBlock Text="AEGIS VAULT" Foreground="#FFFFFF" FontSize="28" FontWeight="Heavy" LetterSpacing="1.5" HorizontalAlignment="Center"/>
+			<TextBlock x:Name="Lbl_Title" Text="ENTER YOUR 6-DIGIT PIN TO ACCESS YOUR VAULT" Foreground="#8575AB" FontSize="11" LetterSpacing="1" HorizontalAlignment="Center"/>
+			<TextBlock x:Name="Lbl_Notif" Text="PIN is not Correct !!" Foreground="Red" IsVisible="False" FontSize="16" LetterSpacing="1" HorizontalAlignment="Center"/>
+		</StackPanel>
+
+		<Border Background="#161126" CornerRadius="12" Padding="40" Margin="0,16,0,0">
+			<Border.BoxShadow>
+				<BoxShadows>0 20 50 0 #05030A</BoxShadows>
+			</Border.BoxShadow>
+			<StackPanel Spacing="32">
+
+				<StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center">
+					<TextBox x:Name="Pin1" Classes="PinBox" KeyUp="Pin_KeyUp"/>
+					<TextBox x:Name="Pin2" Classes="PinBox" KeyUp="Pin_KeyUp"/>
+					<TextBox x:Name="Pin3" Classes="PinBox" KeyUp="Pin_KeyUp"/>
+					<TextBox x:Name="Pin4" Classes="PinBox" KeyUp="Pin_KeyUp"/>
+					<TextBox x:Name="Pin5" Classes="PinBox" KeyUp="Pin_KeyUp"/>
+					<TextBox x:Name="Pin6" Classes="PinBox" KeyUp="Pin_KeyUp"/>
+				</StackPanel>
+
+				<Button Background="#9D70FF" CornerRadius="8" Padding="0,18" HorizontalAlignment="Stretch" Click="Submit_Click">
+					<StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="8">
+						<TextBlock x:Name="Lbl_SubmitPrompt" Text="Unlock Vault" Foreground="#1B1333" FontSize="14" FontWeight="Bold" VerticalAlignment="Center"/>
+						<TextBlock Text="→" Foreground="#1B1333" FontSize="18" FontWeight="Bold" VerticalAlignment="Center" Margin="0,-2,0,0"/>
+					</StackPanel>
+				</Button>
+
+				<Button x:Name="Btn_Forget" Click="Forget_Click" Content="Forgot PIN?" CornerRadius="8" Padding="0,18" HorizontalAlignment="Stretch" Foreground="#8575AB" FontSize="13" FontWeight="SemiBold" Cursor="Hand" HorizontalContentAlignment="Center"/>
+			</StackPanel>
+		</Border>
+
+		<StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="24" Margin="0,32,0,0">
+			<StackPanel Orientation="Horizontal" Spacing="8">
+				<Path Data="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"
+					  Fill="#4A3B66" Width="10" Height="10" Stretch="Uniform" VerticalAlignment="Center"/>
+				<TextBlock Text="END-TO-END ENCRYPTED" Foreground="#4A3B66" FontSize="10" FontWeight="Bold" LetterSpacing="1" VerticalAlignment="Center"/>
+			</StackPanel>
+			<Border Width="1" Height="12" Background="#261C40"/>
+			<StackPanel Orientation="Horizontal" Spacing="8">
+				<Path Data="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"
+					  Fill="#4A3B66" Width="12" Height="12" Stretch="Uniform" VerticalAlignment="Center"/>
+				<TextBlock Text="BIOMETRIC READY" Foreground="#4A3B66" FontSize="10" FontWeight="Bold" LetterSpacing="1" VerticalAlignment="Center"/>
+			</StackPanel>
+		</StackPanel>
+
+	</StackPanel>
+</Window>

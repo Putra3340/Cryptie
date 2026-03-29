@@ -15,4 +15,15 @@ public partial class SettingsPage : UserControl
     {
         PasswordManager.LoadCSV();
     }
+
+    private void Delete_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        PasswordManager.DeleteAllPassword();
+    }
+
+    private void Reset_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        var sw = new SecureWindow("reset");
+        sw.ShowDialog(MainWindow.Instance);
+    }
 }

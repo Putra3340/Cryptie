@@ -17,6 +17,24 @@
 					<Button Grid.Column="1" HorizontalAlignment="Right" Content="Import" Click="Import_Click" Padding="10"/>
 				</Grid>
 			</Border>
+			<Border Background="#212028" CornerRadius="8" Padding="20,16" Margin="20,10,20,0">
+				<Grid ColumnDefinitions="Auto,*" VerticalAlignment="Center">
+					<StackPanel Orientation="Vertical">
+						<TextBlock Classes="Primary" Text="Wipe Passwords" FontSize="18"/>
+						<TextBlock Classes="Secondary" Text="Delete All Passwords from disks"/>
+					</StackPanel>
+					<Button Grid.Column="1" HorizontalAlignment="Right" Content="Wipe" Click="Delete_Click" Padding="10"/>
+				</Grid>
+			</Border>
+			<Border Background="#212028" CornerRadius="8" Padding="20,16" Margin="20,10,20,0">
+				<Grid ColumnDefinitions="Auto,*" VerticalAlignment="Center">
+					<StackPanel Orientation="Vertical">
+						<TextBlock Classes="Primary" Text="Reset PIN" FontSize="18"/>
+						<TextBlock Classes="Secondary" Text="Change Current PIN"/>
+					</StackPanel>
+					<Button Grid.Column="1" HorizontalAlignment="Right" Content="Reset" Click="Reset_Click" Padding="10"/>
+				</Grid>
+			</Border>
 			<Border Background="{StaticResource PrimaryBackground}" Padding="20" Margin="20,0,20,0">
 				<StackPanel Orientation="Vertical">
 					<TextBlock Text="Credits :" Classes="Primary"/>

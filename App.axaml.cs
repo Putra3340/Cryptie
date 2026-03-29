@@ -15,7 +15,12 @@ namespace Cryptie
         {
             if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
             {
-                desktop.MainWindow = new MainWindow();
+                if(PasswordManager.LoadPIN())
+                {
+                    desktop.MainWindow = new SecureWindow();
+                }
+                else
+                    desktop.MainWindow = new SecureWindow("set");
             }
 
             base.OnFrameworkInitializationCompleted();

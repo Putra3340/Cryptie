@@ -161,6 +161,26 @@
 			<Setter Property="Background" Value="Transparent"/>
 			<Setter Property="BorderThickness" Value="0"/>
 		</Style>
+		<Style Selector="TextBox.PinBox">
+			<Setter Property="Width" Value="48"/>
+			<Setter Property="Height" Value="56"/>
+			<Setter Property="Background" Value="#100B1D"/>
+			<Setter Property="Foreground" Value="#9D70FF"/>
+			<Setter Property="FontSize" Value="24"/>
+			<Setter Property="HorizontalContentAlignment" Value="Center"/>
+			<Setter Property="VerticalContentAlignment" Value="Center"/>
+			<Setter Property="MaxLength" Value="1"/>
+			<Setter Property="PasswordChar" Value="•"/>
+			<Setter Property="CornerRadius" Value="8"/>
+			<Setter Property="BorderThickness" Value="1"/>
+			<Setter Property="BorderBrush" Value="Transparent"/>
+			<Setter Property="CaretBrush" Value="#9D70FF"/>
+		</Style>
+		<Style Selector="TextBox.PinBox:focus">
+			<Setter Property="BorderThickness" Value="1.5"/>
+			<Setter Property="BorderBrush" Value="#9D70FF"/>
+			<Setter Property="Background" Value="#1B1333"/>
+		</Style>
 
 		<!-- Slider -->
 		<Style Selector="Slider.Custom /template/ Thumb">
